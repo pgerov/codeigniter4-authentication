@@ -3,7 +3,8 @@
 namespace Fluent\Auth\Tests;
 
 use CodeIgniter\Config\Services;
-use CodeIgniter\Test\CIDatabaseTestCase;
+use CodeIgniter\Test\CIUnitTestCase;
+use CodeIgniter\Test\DatabaseTestTrait;
 use Fluent\Auth\Adapters\TokenAdapter;
 use Fluent\Auth\Contracts\AuthenticationInterface;
 use Fluent\Auth\Contracts\AuthenticatorInterface;
@@ -14,8 +15,10 @@ use Fluent\Auth\Exceptions\AuthenticationException;
 use Fluent\Auth\Facades\Auth;
 use Fluent\Auth\Models\UserModel;
 
-class TokenAdapterTest extends CIDatabaseTestCase implements AuthenticationTestInterface
+class TokenAdapterTest extends CIUnitTestCase implements AuthenticationTestInterface
 {
+    use DatabaseTestTrait;
+
     /** @var AuthFactoryInterface|AuthenticationInterface */
     protected $auth;
 

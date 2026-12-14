@@ -4,7 +4,8 @@ namespace Fluent\Auth\Tests;
 
 use CodeIgniter\Config\Factories;
 use CodeIgniter\Router\RouteCollection;
-use CodeIgniter\Test\CIDatabaseTestCase;
+use CodeIgniter\Test\CIUnitTestCase;
+use CodeIgniter\Test\DatabaseTestTrait;
 use CodeIgniter\Test\FeatureTestTrait;
 use Exception;
 use Fluent\Auth\Config\Services;
@@ -15,8 +16,10 @@ use Fluent\Auth\Filters\AuthenticationBasicFilter;
 use Fluent\Auth\Filters\AuthenticationFilter;
 use Fluent\Auth\Models\UserModel;
 
-class AuthenticationFilterTest extends CIDatabaseTestCase
+class AuthenticationFilterTest extends CIUnitTestCase
 {
+    use DatabaseTestTrait;
+
     use FeatureTestTrait;
 
     /** @var AuthFactoryInterface|AuthenticationInterface */

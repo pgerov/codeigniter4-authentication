@@ -2,14 +2,17 @@
 
 namespace Fluent\Auth\Tests;
 
-use CodeIgniter\Test\CIDatabaseTestCase;
+use CodeIgniter\Test\CIUnitTestCase;
+use CodeIgniter\Test\DatabaseTestTrait;
 use Fluent\Auth\Entities\User;
 use Fluent\Auth\Models\UserModel;
 
 use function hash;
 
-class HasAccessTokensTest extends CIDatabaseTestCase
+class HasAccessTokensTest extends CIUnitTestCase
 {
+    use DatabaseTestTrait;
+
     /** @var string */
     protected $namespace = 'Fluent\Auth';
 

@@ -2,7 +2,7 @@
 
 namespace Fluent\Auth\Entities;
 
-use CodeIgniter\Entity;
+use CodeIgniter\Entity\Entity;
 
 use function auth;
 use function in_array;

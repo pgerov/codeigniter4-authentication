@@ -2,11 +2,14 @@
 
 namespace Fluent\Auth\Tests;
 
-use CodeIgniter\Test\CIDatabaseTestCase;
+use CodeIgniter\Test\CIUnitTestCase;
+use CodeIgniter\Test\DatabaseTestTrait;
 use Fluent\Auth\Models\AccessTokenModel;
 
-class AccessTokenTest extends CIDatabaseTestCase
+class AccessTokenTest extends CIUnitTestCase
 {
+    use DatabaseTestTrait;
+
     /** @var string */
     protected $namespace = 'Fluent\Auth';
 

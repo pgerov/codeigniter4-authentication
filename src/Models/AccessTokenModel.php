@@ -55,7 +55,7 @@ class AccessTokenModel extends Model
     public function fake(Generator &$faker)
     {
         helper('text');
-        $rawToken = random_string('crypt', 64);
+        $rawToken = random_string('crypto', 64);
 
         return [
             'user_id'   => fake(UserModel::class)->id,

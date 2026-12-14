@@ -3,7 +3,8 @@
 namespace Fluent\Auth\Tests;
 
 use CodeIgniter\Config\Services;
-use CodeIgniter\Test\CIDatabaseTestCase;
+use CodeIgniter\Test\CIUnitTestCase;
+use CodeIgniter\Test\DatabaseTestTrait;
 use Fluent\Auth\Adapters\SessionAdapter;
 use Fluent\Auth\Contracts\AuthenticationInterface;
 use Fluent\Auth\Contracts\AuthenticatorInterface;
@@ -13,8 +14,10 @@ use Fluent\Auth\Exceptions\AuthenticationException;
 use Fluent\Auth\Facades\Auth;
 use Fluent\Auth\Models\UserModel;
 
-class SessionAdapterTest extends CIDatabaseTestCase implements AuthenticationTestInterface
+class SessionAdapterTest extends CIUnitTestCase implements AuthenticationTestInterface
 {
+    use DatabaseTestTrait;
+
     /** @var AuthFactoryInterface|AuthenticationInterface */
     protected $auth;
 
@@ -194,7 +197,8 @@ class SessionAdapterTest extends CIDatabaseTestCase implements AuthenticationTes
         $result = $this->auth->loginById($user->id);
 
         $this->assertNotNull($result);
-        $this->assertEquals($user, $result);
+        $this->assertInstanceOf(get_class($user), $result);
+        $this->assertEquals($user->toRawArray(), $result->toRawArray());
         $this->assertTrue(session()->has($this->auth->getSessionName()));
         $this->assertEquals(session($this->auth->getSessionName()), $this->auth->id());
         $this->assertEquals($user->id, $this->auth->id());

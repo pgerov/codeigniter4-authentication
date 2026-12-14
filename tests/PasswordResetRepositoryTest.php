@@ -3,13 +3,16 @@
 namespace Fluent\Auth\Tests;
 
 use CodeIgniter\I18n\Time;
-use CodeIgniter\Test\CIDatabaseTestCase;
+use CodeIgniter\Test\CIUnitTestCase;
+use CodeIgniter\Test\DatabaseTestTrait;
 use Fluent\Auth\Contracts\PasswordResetRepositoryInterface;
 use Fluent\Auth\Models\UserModel;
 use Fluent\Auth\Passwords\PasswordResetRepository;
 
-class PasswordResetRepositoryTest extends CIDatabaseTestCase
+class PasswordResetRepositoryTest extends CIUnitTestCase
 {
+    use DatabaseTestTrait;
+
     /** @var string */
     protected $namespace = 'Fluent\Auth';
 

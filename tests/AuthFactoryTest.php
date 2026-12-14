@@ -2,7 +2,8 @@
 
 namespace Fluent\Auth\Tests;
 
-use CodeIgniter\Test\CIDatabaseTestCase;
+use CodeIgniter\Test\CIUnitTestCase;
+use CodeIgniter\Test\DatabaseTestTrait;
 use Fluent\Auth\Adapters\SessionAdapter;
 use Fluent\Auth\Adapters\TokenAdapter;
 use Fluent\Auth\Config\Services;
@@ -13,8 +14,10 @@ use Fluent\Auth\UserDatabase;
 
 use function auth;
 
-class AuthFactoryTest extends CIDatabaseTestCase
+class AuthFactoryTest extends CIUnitTestCase
 {
+    use DatabaseTestTrait;
+
     /** @var AuthFactoryInterface|AuthenticationInterface */
     protected $auth;
 
