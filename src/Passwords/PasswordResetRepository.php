@@ -85,7 +85,7 @@ class PasswordResetRepository implements PasswordResetRepositoryInterface
 
         $expiredAt = Time::now()->subSeconds($this->expires);
 
-        return $record && ! $record->created_at < $expiredAt && Hash::check($token, $record->token);
+        return $record && Time::parse($record->created_at)->isAfter($expiredAt) && Hash::check($token, $record->token);
     }
 
     /**
@@ -101,7 +101,7 @@ class PasswordResetRepository implements PasswordResetRepositoryInterface
 
         $expiredAt = Time::now()->subSeconds($this->throttle);
 
-        return $record && $record->created_at > $expiredAt;
+        return $record && Time::parse($record->created_at)->isAfter($expiredAt);
     }
 
     /**

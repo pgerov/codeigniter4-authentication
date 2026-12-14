@@ -56,6 +56,19 @@ class PasswordResetRepositoryTest extends CIDatabaseTestCase
         $this->assertFalse($result2);
     }
 
+    public function testExpiredTokenDoesNotExist()
+    {
+        $user = fake(UserModel::class);
+
+        $token = $this->repository->create($user);
+
+        $this->db->table('auth_password_resets')
+            ->where('email', $user->email)
+            ->update(['created_at' => Time::now()->subSeconds(3600 + 60)]);
+
+        $this->assertFalse($this->repository->exists($user, $token));
+    }
+
     public function testRecentlyCreatedToken()
     {
         $user = fake(UserModel::class);
