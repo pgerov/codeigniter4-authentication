@@ -199,6 +199,7 @@ class SessionAdapterTest extends CIUnitTestCase implements AuthenticationTestInt
         $this->assertNotNull($result);
         $this->assertInstanceOf(get_class($user), $result);
         $this->assertEquals($user->toRawArray(), $result->toRawArray());
+        $this->assertEquals($user->toArray(), $result->toArray());
         $this->assertTrue(session()->has($this->auth->getSessionName()));
         $this->assertEquals(session($this->auth->getSessionName()), $this->auth->id());
         $this->assertEquals($user->id, $this->auth->id());

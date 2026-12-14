@@ -19,11 +19,24 @@ class PasswordResetRepositoryTest extends CIUnitTestCase
     /** @var PasswordResetRepositoryInterface */
     protected $repository;
 
+    /** Token lifetime in minutes. */
+    protected $expires = 60;
+
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->repository = new PasswordResetRepository('auth_password_resets');
+        $this->repository = new PasswordResetRepository('auth_password_resets', null, $this->expires);
+    }
+
+    /**
+     * Move the user's reset token creation time back by the given number of seconds.
+     */
+    protected function backdateToken($user, int $seconds): void
+    {
+        $this->db->table('auth_password_resets')
+            ->where('email', $user->email)
+            ->update(['created_at' => Time::now()->subSeconds($seconds)]);
     }
 
     public function testCreateResetToken()
@@ -65,11 +78,20 @@ class PasswordResetRepositoryTest extends CIUnitTestCase
 
         $token = $this->repository->create($user);
 
-        $this->db->table('auth_password_resets')
-            ->where('email', $user->email)
-            ->update(['created_at' => Time::now()->subSeconds(3600 + 60)]);
+        $this->backdateToken($user, $this->expires * 60 + 60);
 
         $this->assertFalse($this->repository->exists($user, $token));
+    }
+
+    public function testTokenWithinExpiryWindowExists()
+    {
+        $user = fake(UserModel::class);
+
+        $token = $this->repository->create($user);
+
+        $this->backdateToken($user, $this->expires * 60 / 2);
+
+        $this->assertTrue($this->repository->exists($user, $token));
     }
 
     public function testRecentlyCreatedToken()
